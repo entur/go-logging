@@ -17,7 +17,7 @@ func convertStrToZLogLevel(level string) zerolog.Level {
 		return PanicLevel
 	case "error", "err":
 		return ErrorLevel
-	case "warning", "wrn":
+	case "warning", "warn", "wrn":
 		return WarnLevel
 	case "info", "inf":
 		return InfoLevel
@@ -53,8 +53,6 @@ func convertSLogLevelToZLog(level slog.Level) zerolog.Level {
 		return WarnLevel
 	case slog.LevelInfo:
 		return InfoLevel
-	case slog.LevelDebug:
-		return DebugLevel
 	default:
 		return DebugLevel
 	}
